@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Now - Xape’s Fresh Market</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .order-section {
+      padding: 80px 50px;
+      background-color: #fdfaf6;
+    }
+    .order-section h2 {
+      text-align: center;
+      color: #ff9f1c;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+    }
+    .order-form-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .order-form {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 500px;
+      width: 100%;
+      transition: 0.3s;
+    }
+    .order-form input,
+    .order-form select,
+    .order-form textarea {
+      padding: 15px 20px;
+      border-radius: 10px;
+      border: 2px solid #ffb347;
+      outline: none;
+      font-size: 1rem;
+      width: 100%;
+      transition: 0.3s;
+    }
+    .order-form input:focus,
+    .order-form select:focus,
+    .order-form textarea:focus {
+      border-color: #ff9f1c;
+      box-shadow: 0 0 10px rgba(255,159,28,0.3);
+    }
+    .order-form .btn {
+      padding: 15px;
+      border-radius: 50px;
+      font-weight: bold;
+      background: linear-gradient(45deg,#ff9f1c,#ffb347);
+      color: #fff;
+      cursor: pointer;
+      border: none;
+      transition: 0.4s;
+    }
+    .order-form .btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      background: linear-gradient(45deg,#ffb347,#ff9f1c);
+    }
+
+    /* Order Summary Card */
+    .order-summary {
+      background: #fff;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    .order-summary h3 {
+      color: #ff9f1c;
+      margin-bottom: 20px;
+    }
+    .order-summary p {
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    /* Map Section */
+    .order-map {
+      width: 100%;
+      margin-top: 30px;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .order-map iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .order-section { padding: 50px 20px; }
+      .order-form-container { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">🥕 Xape’s Fresh Market</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="products.html">Our Foods</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="enquiry.html" class="active">Order Now</a></li>
+      </ul>
+    </nav>
+  </header>
+  <section class="hero" style="background:url('images/order-hero.jpg') center/cover no-repeat; height:60vh; display:flex; align-items:center; justify-content:center;">
+    <div class="hero-overlay" style="background-color: rgba(0,0,0,0.45); padding:50px; border-radius:12px;">
+      <h1 style="color:#fff; font-size:3rem; text-align:center;">Place Your Order</h1>
+      <p style="color:#fff; text-align:center; font-size:1.3rem;">Fresh food delivered to your table.</p>
+    </div>
+  </section>
+  <section class="order-section">
+    <h2>Order Form</h2>
+    <div class="order-form-container">
+      <form class="order-form" id="orderForm">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="text" placeholder="Delivery Address" required>
+        <select required>
+          <option value="">Select Category</option>
+          <option>Fruits</option>
+          <option>Vegetables</option>
+          <option>Meat</option>
+          <option>Bakery</option>
+        </select>
+        <textarea placeholder="Your Order Details" rows="6" required></textarea>
+        <button type="submit" class="btn">Submit Order</button>
+      </form>
+
+      <div class="order-summary">
+        <h3>Your Order Summary</h3>
+        <p>Name: <span id="summaryName">-</span></p>
+        <p>Email: <span id="summaryEmail">-</span></p>
+        <p>Phone: <span id="summaryPhone">-</span></p>
+        <p>Address: <span id="summaryAddress">-</span></p>
+        <p>Category: <span id="summaryCategory">-</span></p>
+        <p>Details: <span id="summaryDetails">-</span></p>
+      </div>
+    </div>
+    <div class="order-map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3301.0000000000005!2d28.229271315200124!3d-25.74786758378568!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e95616b00000001%3A0x0000000000000000!2sPretoria%2C%20South%20Africa!5e0!3m2!1sen!2sza!4v1695000000000!5m2!1sen!2sza" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-content">
+      <h3>🥕 Xape’s Fresh Market</h3>
+      <p>Bringing fresh food from our farms to your table.</p>
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p>&copy; 2025 Xape’s Fresh Market. All Rights Reserved.</p>
+    </div>
+  </footer>
+  <script>
+    const form = document.getElementById('orderForm');
+    const summaryName = document.getElementById('summaryName');
+    const summaryEmail = document.getElementById('summaryEmail');
+    const summaryPhone = document.getElementById('summaryPhone');
+    const summaryAddress = document.getElementById('summaryAddress');
+    const summaryCategory = document.getElementById('summaryCategory');
+    const summaryDetails = document.getElementById('summaryDetails');
+    form.addEventListener('input', () => {
+      summaryName.textContent = form[0].value || '-';
+      summaryEmail.textContent = form[1].value || '-';
+      summaryPhone.textContent = form[2].value || '-';
+      summaryAddress.textContent = form[3].value || '-';
+      summaryCategory.textContent = form[4].value || '-';
+      summaryDetails.textContent = form[5].value || '-';
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert("Thank you! Your order has been submitted.");
+      form.reset();
+      summaryName.textContent = "-";
+      summaryEmail.textContent = "-";
+      summaryPhone.textContent = "-";
+      summaryAddress.textContent = "-";
+      summaryCategory.textContent = "-";
+      summaryDetails.textContent = "-";
+    });
+  </script>
+</body>
+</html>

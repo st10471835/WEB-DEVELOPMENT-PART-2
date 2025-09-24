@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Foods - Xape’s Fresh Market</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">🥕 Xape’s Fresh Market</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="products.html" class="active">Our Foods</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="enquiry.html">Order Now</a></li>
+      </ul>
+    </nav>
+  </header>
+  <section class="hero" style="background:url('images/foods-hero.jpg') center/cover no-repeat;">
+    <div class="hero-overlay">
+      <h1>Our Foods</h1>
+      <p>Fresh, organic, and delicious choices every day.</p>
+    </div>
+  </section>
+  <main>
+    <section class="services highlight">
+      <h2>Our Food Categories</h2>
+      <div class="categories-grid">
+        <article class="card">
+          <div class="card-image">
+            <img src="images/fruits.jpg" alt="Fresh Fruits">
+          </div>
+          <h3>Fresh Fruits</h3>
+          <p>Seasonal fruits rich in vitamins and natural sweetness. Sourced from local farms daily.</p>
+        </article>
+        <article class="card">
+          <div class="card-image">
+            <img src="images/vegetables.jpg" alt="Organic Vegetables">
+          </div>
+          <h3>Organic Vegetables</h3>
+          <p>Freshly picked, locally grown vegetables perfect for your healthy meals.</p>
+        </article>
+        <article class="card">
+          <div class="card-image">
+            <img src="images/meat.jpg" alt="Fresh Meat">
+          </div>
+          <h3>Fresh Meat</h3>
+          <p>High-quality cuts of beef, chicken, and fish, prepared with hygiene and care.</p>
+        </article>
+        <article class="card">
+          <div class="card-image">
+            <img src="images/bakery.jpg" alt="Bakery & Pastries">
+          </div>
+          <h3>Bakery & Pastries</h3>
+          <p>Daily baked bread, cakes, and pastries crafted with love and the finest ingredients.</p>
+        </article>
+      </div>
+    </section
+    <section class="projects-preview">
+      <h2>Featured & Seasonal Specials</h2>
+      <div class="project-grid">
+        <div class="project">
+          <img src="images/special-fruits.jpg" alt="Seasonal Fruits">
+          <p>Seasonal Fruits Basket</p>
+        </div>
+        <div class="project">
+          <img src="images/special-veggies.jpg" alt="Vegetable Box">
+          <p>Organic Veggie Box</p>
+        </div>
+        <div class="project">
+          <img src="images/special-bakery.jpg" alt="Bakery Treats">
+          <p>Bakery Treat Pack</p>
+        </div>
+        <div class="project">
+          <img src="images/special-meat.jpg" alt="Meat Combo">
+          <p>Mixed Meat Combo</p>
+        </div>
+      </div>
+      <a href="enquiry.html" class="btn">Order Now</a>
+    </section>
+    <section class="highlight tips-section">
+      <h2>Food Tips & Guides</h2>
+      <div class="cards">
+        <div class="card">
+          <i class="fas fa-leaf fa-3x"></i>
+          <h3>Storage Tips</h3>
+          <p>Keep your fruits and vegetables fresh longer with proper storage methods.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-utensils fa-3x"></i>
+          <h3>Healthy Recipes</h3>
+          <p>Simple, nutritious meal ideas using our fresh produce.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-truck fa-3x"></i>
+          <h3>Delivery Tips</h3>
+          <p>Ensure your orders are handled safely and arrive fresh at your doorstep.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-content">
+      <h3>🥕 Xape’s Fresh Market</h3>
+      <p>Bringing fresh food from our farms to your table.</p>
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p>&copy; 2025 Xape’s Fresh Market. All Rights Reserved.</p>
+    </div>
+  </footer>
+  <script>
+    const fadeElements = document.querySelectorAll('.categories-grid .card, .project-grid .project, .cards .card');
+    fadeElements.forEach(el => {
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(30px)';
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.style.transition = 'all 0.8s ease-out';
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.2 });
+
+    fadeElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
